@@ -20,7 +20,21 @@ async function getActiveTab() {
 async function sendToTab(msg) {
   const tab = await getActiveTab();
   if (!tab) throw new Error('No active tab found.');
-  return chrome.tabs.sendMessage(tab.id, msg);
+  try {
+    return await chrome.tabs.sendMessage(tab.id, msg);
+  } catch (e) {
+    if (/Receiving end does not exist|Could not establish connection/i.test(e.message || '')) {
+      // Content script not yet running in this tab (tab was open before extension loaded).
+      // Inject it dynamically, then retry.
+      try {
+        await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+        return await chrome.tabs.sendMessage(tab.id, msg);
+      } catch {
+        throw new Error('Page not ready — please refresh the page and try again.');
+      }
+    }
+    throw e;
+  }
 }
 
 function setStatus(elId, textId, type, text) {

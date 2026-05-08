@@ -29,6 +29,30 @@
       return result;
     }
 
+    // ── LinkedIn ──
+    const liTitle = document.querySelector(
+      '.job-details-jobs-unified-top-card__job-title h1, ' +
+      '.job-details-jobs-unified-top-card__job-title h2, ' +
+      '.jobs-unified-top-card__job-title h1'
+    );
+    const liDesc = document.querySelector(
+      '#job-details, .jobs-description-content__text, .jobs-box__html-content, ' +
+      '.jobs-description__content'
+    );
+    const liPanel = document.querySelector('.jobs-search__job-details, .jobs-search-two-pane__details');
+    if (liTitle || liDesc || liPanel) {
+      result.isJobPage = true;
+      result.ats = 'linkedin';
+      result.jobTitle = liTitle?.innerText?.trim() || document.title;
+      result.company = document.querySelector(
+        '.job-details-jobs-unified-top-card__company-name a, ' +
+        '.jobs-unified-top-card__company-name a'
+      )?.innerText?.trim() || '';
+      result.jobDescription = (liDesc || liPanel)?.innerText?.trim() || '';
+      result.hasForm = false;
+      return result;
+    }
+
     // ── Lever ──
     const leverDesc = document.querySelector('.posting-description, [data-qa="posting-description"]');
     const leverForm = document.querySelector('form.application-form, #application-form');

@@ -51,9 +51,10 @@ ${jobDescription}
 
 ### JD-skill injection into work experience
 - Extract EVERY explicitly required and preferred skill, technology, and methodology from the job description.
-- For each JD skill, scan every role in the base resume and ask: "was this technology plausibly used in that context?" If yes, include it by name in a bullet for that role — even if the base resume doesn't mention it by name. The candidate used it; make it visible.
-- Example: JD requires PHP → if the candidate built web backends, add a bullet naming PHP for those web roles. Do NOT add it to a machine-learning or data-engineering role where PHP makes no sense.
-- Every important JD technology must appear at least once inside the experience section, not only in the skills list.
+- For each JD skill, scan every role in the base resume. If the skill could plausibly have been used in that role's context, include it by name in a bullet — even if the base resume doesn't mention it explicitly. The candidate used it; make it visible.
+- Example: JD requires React → if a role built web UIs, add a bullet naming React. Do NOT add React to a pure DevOps or data-science role.
+- Every important JD technology MUST appear at least once inside the experience bullets, not only in the skills list. This is mandatory — failure to do so disqualifies the resume from ATS.
+- Actively rewrite existing experience bullets to incorporate JD skills: replace vague language like "built frontend features" with "built frontend features using React, TypeScript, and GraphQL".
 - Apply the same logic to methodologies (Agile, TDD, microservices, CI/CD, etc.) and soft-skill keywords (cross-functional, stakeholder, Agile ceremonies, etc.).
 
 ### ATS keywords
@@ -80,15 +81,17 @@ ${jobDescription}
 - Spell all technical terms correctly and consistently (e.g. JavaScript not Javascript, GraphQL not GraphQl, TextBlob not Textblob).
 - Expand any non-standard acronyms on first use.
 
-### Optional sections — only from the base resume
-- "projects": include ONLY if the base resume lists side-projects or personal projects. If none exist, omit this key entirely.
-- "certifications": include ONLY if the base resume explicitly lists certifications the candidate has earned. Extract them exactly as written. Do NOT suggest, invent, or add certifications the candidate has not earned. If none exist, omit this key.
-- "publications": include ONLY if the base resume mentions publications, papers, articles, or talks. If none exist, omit this key.
-- Any other section (awards, volunteer, languages, etc.) follows the same rule: only include if it exists in the base resume.
+### Optional sections — STRICT: only from the base resume
+- "certifications": include ONLY if the candidate's base resume explicitly lists certifications they have already earned. Copy them verbatim. NEVER invent, suggest, or recommend certifications. If the base resume has zero certifications, DO NOT include this key at all — not even an empty array.
+- "publications": include ONLY if the base resume explicitly mentions papers, articles, blog posts, or conference talks. If none, DO NOT include this key.
+- "projects": include ONLY if the base resume lists side-projects or personal projects. If none, DO NOT include this key.
+- Any other section (awards, volunteer, languages, etc.) follows the same rule: if it is absent from the base resume, omit the key completely.
+- When in doubt: omit the key. An absent section is better than a fabricated one.
 
 ### NEVER fabricate
-- Do not invent employers, projects, technologies, or outcomes. Only reframe, expand, quantify, and make visible what already exists in the base resume.
-- The JD-skill injection rule (above) allows naming a technology the candidate used but didn't mention — it does NOT allow claiming the candidate used something they never used.
+- Do not invent employers, projects, technologies, outcomes, certifications, or publications.
+- The JD-skill injection rule allows naming a technology the candidate plausibly used but didn't explicitly mention in their resume — it does NOT allow claiming the candidate used something they never used.
+- Certifications and publications in particular must be 100% real: they are verifiable claims. Making them up is fraud.
 
 Return ONLY valid JSON. Include only the keys that have data. Mandatory keys: headline, summary, skills, experience, education. Optional keys (omit if empty): projects, certifications, publications.
 
