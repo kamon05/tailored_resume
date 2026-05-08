@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Job Apply Assistant",
+  "version": "1.0.0",
+  "description": "AI-powered job application assistant: tailors resumes to job descriptions and auto-fills application forms.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Job Apply Assistant"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

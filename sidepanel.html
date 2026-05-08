@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Apply Assistant</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+
+<!-- ── Tab bar ──────────────────────────────────────────────────────────── -->
+<div class="tab-bar">
+  <button class="tab active" data-tab="assistant">🤖 Assistant</button>
+  <button class="tab"        data-tab="settings">⚙️ Settings</button>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!--  ASSISTANT TAB                                                          -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div id="panel-assistant" class="panel active">
+
+  <!-- Job description ─────────────────────────────────────────────────── -->
+  <div class="card" id="card-job">
+    <div class="card-title">Job Description</div>
+
+    <!-- Shown only when a job is auto-detected -->
+    <div id="job-meta" style="display:none;margin-bottom:8px">
+      <div class="job-header">
+        <div>
+          <div class="job-title" id="lbl-job-title">—</div>
+          <div class="job-company" id="lbl-job-company">—</div>
+        </div>
+        <span id="lbl-ats" class="badge badge-blue"></span>
+      </div>
+    </div>
+
+    <!-- Shown only when auto-detect finds nothing -->
+    <div id="no-job-hint" style="display:none;font-size:11px;color:var(--muted);margin-bottom:6px">
+      Not detected automatically — paste the job description below.
+    </div>
+
+    <!-- Always visible -->
+    <textarea id="txt-jd" class="jd-box" rows="7"
+      placeholder="Job description appears here after auto-detect, or paste it manually."></textarea>
+
+    <div class="btn-row" style="margin-top:6px">
+      <button class="btn btn-outline btn-sm" id="btn-refresh">↺ Auto-detect</button>
+      <button class="btn btn-outline btn-sm" id="btn-clear-jd">✕ Clear</button>
+    </div>
+  </div>
+
+  <!-- Generate resume ───────────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">Tailored Resume</div>
+
+    <div id="status-generate" class="status info" style="display:none">
+      <div class="spinner"></div>
+      <span id="status-generate-text">Generating…</span>
+    </div>
+
+    <div id="resume-preview-wrap" style="display:none">
+      <div class="resume-preview" id="resume-preview"></div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn-outline btn-sm" id="btn-copy-resume">📋 Copy</button>
+        <a id="btn-download-pdf" class="btn btn-outline btn-sm" download="tailored_resume.pdf">⬇ Download PDF</a>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-generate">✨ Generate Resume</button>
+    </div>
+  </div>
+
+  <!-- Cover letter ─────────────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">Cover Letter</div>
+
+    <div id="status-cover" class="status info" style="display:none">
+      <div class="spinner"></div>
+      <span id="status-cover-text">Generating…</span>
+    </div>
+
+    <div id="cover-preview-wrap" style="display:none">
+      <div class="resume-preview" id="cover-preview"></div>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn-outline btn-sm" id="btn-copy-cover">📋 Copy</button>
+        <a id="btn-download-cover-pdf" class="btn btn-outline btn-sm" download="cover_letter.pdf">⬇ Download PDF</a>
+        <button class="btn btn-outline btn-sm" id="btn-attach-cover">📎 Attach</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-generate-cover">✉ Generate Cover Letter</button>
+    </div>
+  </div>
+
+  <!-- Attach files ─────────────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">Attach Files</div>
+
+    <div id="status-attach" class="status" style="display:none">
+      <span id="status-attach-icon"></span>
+      <span id="status-attach-text"></span>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-success" id="btn-attach">📎 Attach Resume</button>
+      <button class="btn btn-outline" id="btn-attach-cover-action">📎 Attach Cover Letter</button>
+    </div>
+  </div>
+
+  <!-- Auto-fill ─────────────────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">Auto-fill Form</div>
+
+    <div id="status-fill" class="status" style="display:none">
+      <div class="spinner"></div>
+      <span id="status-fill-text"></span>
+    </div>
+
+    <!-- Step 2: preview + fill -->
+    <div id="fill-preview" style="display:none">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:6px">
+        Review fields detected on this page. Edit any value before filling.
+      </div>
+      <div id="fill-fields-list"
+        style="font-size:11px;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:4px;padding:6px;margin-bottom:8px">
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-sm" id="btn-apply-fill">⚡ Fill Form</button>
+        <button class="btn btn-outline btn-sm" id="btn-rescan">↺ Re-scan</button>
+      </div>
+    </div>
+
+    <!-- Step 1: scan -->
+    <div id="fill-scan-row" class="btn-row">
+      <button class="btn btn-primary" id="btn-scan-fields">🔍 Scan Fields</button>
+    </div>
+  </div>
+
+</div><!-- /panel-assistant -->
+
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<!--  SETTINGS TAB                                                           -->
+<!-- ═══════════════════════════════════════════════════════════════════════ -->
+<div id="panel-settings" class="panel">
+
+  <!-- API Key ──────────────────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">OpenAI API Key</div>
+    <label for="inp-api-key">API Key <span style="font-weight:400;color:var(--muted)">(stored locally)</span></label>
+    <input type="password" id="inp-api-key" placeholder="sk-..." autocomplete="off" />
+    <div style="margin-top:5px;font-size:10px;color:var(--muted)">
+      Get your key at platform.openai.com. Stored on your device only — never shared.
+    </div>
+  </div>
+
+  <!-- Personal info ────────────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">Personal Information</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+      <div>
+        <label for="inp-first-name">First Name</label>
+        <input type="text" id="inp-first-name" placeholder="Jane" />
+      </div>
+      <div>
+        <label for="inp-last-name">Last Name</label>
+        <input type="text" id="inp-last-name" placeholder="Doe" />
+      </div>
+    </div>
+
+    <label for="inp-headline">Professional Headline <span style="font-weight:400">(shown under name in PDF)</span></label>
+    <input type="text" id="inp-headline" placeholder="Staff Full Stack Engineer | AI-Driven Architect" />
+
+    <label for="inp-email">Email</label>
+    <input type="email" id="inp-email" placeholder="jane@example.com" />
+
+    <label for="inp-phone">Phone</label>
+    <input type="tel" id="inp-phone" placeholder="+33 06 12 34 56 78" />
+
+    <label for="inp-location">Location <span style="font-weight:400">(city, country)</span></label>
+    <input type="text" id="inp-location" placeholder="Paris, France" />
+
+    <label for="inp-address">Street Address</label>
+    <input type="text" id="inp-address" placeholder="12 Rue de Rivoli" />
+
+    <label for="inp-postcode">Post Code / ZIP</label>
+    <input type="text" id="inp-postcode" placeholder="75001" />
+
+    <label for="inp-salary">Salary Expectation</label>
+    <input type="text" id="inp-salary" placeholder="€80,000 per year" />
+
+    <label for="inp-linkedin">LinkedIn URL</label>
+    <input type="url" id="inp-linkedin" placeholder="linkedin.com/in/janedoe" />
+
+    <label for="inp-github">GitHub URL</label>
+    <input type="url" id="inp-github" placeholder="github.com/janedoe" />
+
+    <label for="inp-website">Portfolio / Website</label>
+    <input type="url" id="inp-website" placeholder="https://janedoe.dev" />
+  </div>
+
+  <!-- Base resume ──────────────────────────────────────────────────────── -->
+  <div class="card">
+    <div class="card-title">Your Current Resume <span style="font-weight:400;font-size:10px;color:var(--green)">(set once)</span></div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px;line-height:1.5">
+      Paste your <strong>existing resume as plain text</strong> here. You only do this once.<br>
+      When you click <em>✨ Generate Resume</em> in the Assistant tab, GPT-4o combines
+      <strong>this text + the job description</strong> to produce a tailored resume for that specific job.
+      <br><br>
+      <span style="color:var(--blue)">Tip:</span> Copy all text from your current Word/PDF resume and paste it below.
+    </div>
+
+    <label for="inp-resume-upload">
+      Also upload your current PDF
+      <span style="font-weight:400">(used to auto-attach to application forms before a tailored one is generated)</span>
+    </label>
+    <input type="file" id="inp-resume-upload" accept=".pdf" style="font-size:11px;margin-bottom:6px" />
+    <div id="lbl-uploaded-file" style="font-size:10px;color:var(--green);display:none"></div>
+
+    <label for="txt-base-resume">Resume plain text</label>
+    <textarea id="txt-base-resume" rows="14"
+      placeholder="Paste your full current resume text here. Example:&#10;&#10;KAMON AYEVA&#10;Staff Full Stack Engineer | AI-Driven Architect&#10;ayeva@example.com | +33 06 12 34 56 78 | Paris, France&#10;&#10;PROFESSIONAL SUMMARY&#10;Staff-level Full Stack Engineer with 20+ years of experience...&#10;&#10;WORK EXPERIENCE&#10;Staff Software Engineer | CA-GIP — Contract | Jun 2017 – Apr 2026&#10;- Designed and built internal platforms managing large-scale infrastructure...&#10;&#10;EDUCATION&#10;Bachelor's Degree in Systems &amp; Networks — ESIGETEL | 1990–1993"></textarea>
+  </div>
+
+  <div class="btn-row" style="padding-bottom:16px">
+    <button class="btn btn-primary" id="btn-save-settings">💾 Save Settings</button>
+    <div id="status-settings" class="status" style="margin-top:0"></div>
+  </div>
+
+</div><!-- /panel-settings -->
+
+<script type="module" src="sidepanel.js"></script>
+</body>
+</html>
